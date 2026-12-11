@@ -21,3 +21,10 @@ export function program(tracks: readonly Track[], capSec: number): { ok: false; 
   if (total > capSec) return { ok: false, reason: `${total} seconds is over the cap of ${capSec}` };
   return { ok: true, total };
 }
+
+/** True when the program is accepted and total equals the cap. Nothing is played. */
+export function isAtCap(tracks: readonly Track[], capSec: number): { ok: false; reason: string } | { ok: true; atCap: boolean } {
+  const row = program(tracks, capSec);
+  if (!row.ok) return row;
+  return { ok: true, atCap: row.total === capSec };
+}
